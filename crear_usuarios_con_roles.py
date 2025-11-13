@@ -1,13 +1,15 @@
 # Script para crear usuarios con roles (Vendedor, Gerente, Administrador, Cliente)
 # Ejecutar con: python manage.py shell < crear_usuarios_con_roles.py
-
-from django.contrib.auth.models import User
-from tienda.models import PerfilUsuario
 import os
 import django
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "sistema_tienda.settings")
 django.setup()
+
+from django.contrib.auth.models import User
+from tienda.models import PerfilUsuario
+from django.contrib.auth.models import User
+from tienda.models import PerfilUsuario
 print("=" * 70)
 print("🔐 CREANDO USUARIOS CON ROLES")
 print("=" * 70)

@@ -38,81 +38,98 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
                     {% if user.is_authenticated %}
-                    <!-- Inicio -->
+
+                    <!-- INICIO -->
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'home' %}">Inicio</a>
+                        <a class="nav-link" href="{% url 'home' %}">
+                            <i class="fas fa-home"></i> Inicio
+                        </a>
                     </li>
 
                     <!-- PRODUCTOS (ADMIN y GERENTE) -->
                     {% if user.perfil.rol == 'administrador' or user.perfil.rol == 'gerente' %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'producto_lista' %}">Productos</a>
+                        <a class="nav-link" href="{% url 'producto_lista' %}">
+                            <i class="fas fa-boxes"></i> Productos
+                        </a>
                     </li>
                     {% endif %}
 
                     <!-- CATEGORÍAS (SOLO ADMINISTRADOR) -->
                     {% if user.perfil.rol == 'administrador' %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'categoria_lista' %}">Categorías</a>
+                        <a class="nav-link" href="{% url 'categoria_lista' %}">
+                            <i class="fas fa-tags"></i> Categorías
+                        </a>
                     </li>
                     {% endif %}
 
                     <!-- PROVEEDORES (SOLO ADMINISTRADOR) -->
                     {% if user.perfil.rol == 'administrador' %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'proveedor_lista' %}">Proveedores</a>
+                        <a class="nav-link" href="{% url 'proveedor_lista' %}">
+                            <i class="fas fa-truck"></i> Proveedores
+                        </a>
                     </li>
                     {% endif %}
 
                     <!-- CLIENTES (TODOS LOS USUARIOS) -->
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'cliente_lista' %}">Clientes</a>
+                        <a class="nav-link" href="{% url 'cliente_lista' %}">
+                            <i class="fas fa-user-friends"></i> Clientes
+                        </a>
                     </li>
-
-                    
 
                     <!-- MIS COMPRAS (SOLO CLIENTES) -->
                     {% if user.perfil.rol == 'cliente' %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'mis_compras' %}">Mis Compras</a>
+                        <a class="nav-link" href="{% url 'mis_compras' %}">
+                            <i class="fas fa-shopping-bag"></i> Mis Compras
+                        </a>
                     </li>
                     {% endif %}
 
                     <!-- REGISTRAR VENTA (TODOS LOS USUARIOS) -->
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'venta_form' %}">Registrar Venta</a>
+                        <a class="nav-link" href="{% url 'venta_form' %}">
+                            <i class="fas fa-cart-plus"></i> Registrar Venta
+                        </a>
                     </li>
 
                     <!-- REPORTE DE VENTAS (TODOS LOS USUARIOS) -->
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'reporte_ventas' %}">Reporte de Ventas</a>
+                        <a class="nav-link" href="{% url 'reporte_ventas' %}">
+                            <i class="fas fa-chart-line"></i> Reporte de Ventas
+                        </a>
                     </li>
-                    {% endif %}
-                </ul>
-                <!-- Cerrar/Iniciar Sesión -->
-                <ul class="navbar-nav ms-auto align-items-center">
-                    {% if user.is_authenticated %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'mi_perfil' %}">Mi Perfil</a>
-                    </li>
-                    {% endif %}
-                    
-                    {% if user.is_authenticated %}
-                    <li class="nav-item me-3">
-                        <span class="nav-link text-light">
-                            👤 {{ user.username }}
-                        </span>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'logout' %}">Cerrar sesión</a>
-                    </li>
-                    {% else %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'login' %}">Iniciar sesión</a>
-                    </li>
+
                     {% endif %}
                 </ul>
             </div>
+
+            <!-- Cerrar/Iniciar Sesión -->
+            <ul class="navbar-nav ms-auto align-items-center">
+                {% if user.is_authenticated %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'mi_perfil' %}">Mi Perfil</a>
+                </li>
+                {% endif %}
+                {% if user.is_authenticated %}
+                <li class="nav-item me-3">
+                    <span class="nav-link text-light">
+                        👤 {{ user.username }}
+                    </span>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'logout' %}">Cerrar sesión</a>
+                </li>
+                {% else %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'login' %}">Iniciar sesión</a>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
         </div>
     </nav>
 

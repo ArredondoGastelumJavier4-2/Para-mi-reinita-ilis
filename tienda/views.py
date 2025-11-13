@@ -126,14 +126,14 @@ def home(request):
 # FORMULARIO 1: PRODUCTO → Tabla: tienda_producto
 # ===============================================================
 @login_required
-@rol_requerido('administrador', 'gerente')
+@rol_requerido('administrador', 'gerente', 'vendedor')
 def producto_lista(request):
     productos = Producto.objects.all()
     return render(request, 'tienda/producto_lista.html', {'productos': productos})
 
 
 @login_required
-@rol_requerido('administrador')
+@rol_requerido('administrador', 'gerente')
 def producto_crear(request):
     if request.method == 'POST':
         form = ProductoForm(request.POST)
@@ -147,7 +147,7 @@ def producto_crear(request):
 
 
 @login_required
-@rol_requerido('administrador')
+@rol_requerido('administrador', 'gerente')
 def producto_editar(request, pk):
     producto = get_object_or_404(Producto, pk=pk)
     if request.method == 'POST':
@@ -176,14 +176,14 @@ def producto_eliminar(request, pk):
 # FORMULARIO 2: CATEGORÍA → Tabla: tienda_categoria
 # ===============================================================
 @login_required
-@rol_requerido('administrador')
+@rol_requerido('administrador', 'gerente', 'vendedor')
 def categoria_lista(request):
     categorias = Categoria.objects.all()
     return render(request, 'tienda/categoria_lista.html', {'categorias': categorias})
 
 
 @login_required
-@rol_requerido('administrador')
+@rol_requerido('administrador', 'gerente')
 def categoria_crear(request):
     if request.method == 'POST':
         form = CategoriaForm(request.POST)
@@ -197,7 +197,7 @@ def categoria_crear(request):
 
 
 @login_required
-@rol_requerido('administrador')
+@rol_requerido('administrador', 'gerente')
 def categoria_editar(request, pk):
     categoria = get_object_or_404(Categoria, pk=pk)
     if request.method == 'POST':
@@ -226,14 +226,14 @@ def categoria_eliminar(request, pk):
 # FORMULARIO 3: PROVEEDOR → Tabla: tienda_proveedor
 # ===============================================================
 @login_required
-@rol_requerido('administrador')
+@rol_requerido('administrador', 'gerente', 'vendedor')
 def proveedor_lista(request):
     proveedores = Proveedor.objects.all()
     return render(request, 'tienda/proveedor_lista.html', {'proveedores': proveedores})
 
 
 @login_required
-@rol_requerido('administrador')
+@rol_requerido('administrador', 'gerente')
 def proveedor_crear(request):
     if request.method == 'POST':
         form = ProveedorForm(request.POST)
@@ -247,7 +247,7 @@ def proveedor_crear(request):
 
 
 @login_required
-@rol_requerido('administrador')
+@rol_requerido('administrador', 'gerente')
 def proveedor_editar(request, pk):
     proveedor = get_object_or_404(Proveedor, pk=pk)
     if request.method == 'POST':
@@ -286,7 +286,7 @@ from django.contrib.auth.models import User
 from .models import Cliente, PerfilUsuario  # 👈 asegúrate de tener esto arriba
 
 @login_required
-@rol_requerido('administrador', 'gerente', 'vendedor')
+@rol_requerido('administrador', 'gerente')
 def cliente_crear(request):
     if request.method == 'POST':
         form = ClienteForm(request.POST)
@@ -324,7 +324,7 @@ def cliente_crear(request):
 
 
 @login_required
-@rol_requerido('administrador', 'gerente', 'vendedor')
+@rol_requerido('administrador', 'gerente')
 def cliente_editar(request, pk):
     cliente = get_object_or_404(Cliente, pk=pk)
     if request.method == 'POST':
@@ -339,7 +339,7 @@ def cliente_editar(request, pk):
 
 
 @login_required
-@rol_requerido('administrador', 'gerente', 'vendedor')
+@rol_requerido('administrador')
 def cliente_eliminar(request, pk):
     cliente = get_object_or_404(Cliente, pk=pk)
     if request.method == 'POST':
